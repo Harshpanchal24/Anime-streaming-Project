@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AniStream — Watch Anime Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+ <link rel="stylesheet" href="style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ══ MODAL ══ -->
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-video" id="modal-video"></div>
+    <div class="modal-title" id="modal-title">Anime Title</div>
+    <div class="modal-sub" id="modal-sub">TV · 24 Episodes · Sub | Dub</div>
+    <div class="modal-eps" id="modal-eps"></div>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-left">
+    <div class="hamburger" onclick="this.classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+    <a href="#" class="logo">
+      <div class="logo-icon">☠</div>
+      Luffy<span>Stream</span>
+    </a>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search anime..." id="searchInput" onkeydown="handleSearch(event)"/>
+    <button onclick="doSearch()">🔍</button>
+  </div>
+
+  <div class="nav-right">
+    <a href="#" class="nav-link">Home</a>
+    <a href="#" class="nav-link">Movies</a>
+    <a href="#" class="nav-link">TV Series</a>
+    <a href="#" class="nav-link">Most Popular</a>
+    <span class="nav-icon" title="Watchlist">🔖</span>
+    <span class="nav-icon" title="Notifications">🔔</span>
+    <button class="nav-btn" onclick="openModal('Sign In','Please log in to continue','')">Sign In</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero" id="hero">
+
+  <div class="hero-slide active" id="slide-0">
+    <div class="hero-bg" style="background:linear-gradient(135deg,#0a0218 0%,#1a0530 40%,#0a0820 100%);"></div>
+    <div class="hero-content">
+      <div class="hero-badge">⚡ New Episode</div>
+      <div class="hero-title">Jujutsu Kaisen:<br/>The Culling Game</div>
+      <div class="hero-meta">
+        <span class="rating">★ 9.2</span>
+        <span class="dot"></span>
+        <span>TV · 2024</span>
+        <span class="dot"></span>
+        <span>Action · Supernatural</span>
+      </div>
+      <div class="hero-desc">Yuji Itadori and his allies face the deadly Culling Game as sorcerers and cursed spirits clash in a battle for survival. The stakes have never been higher.</div>
+      <div class="hero-actions">
+        <button class="btn-watch" onclick="openModal('Jujutsu Kaisen: The Culling Game','TV · 24 Episodes · Sub | Dub','jjk')">▶ Watch Now · Ep 12</button>
+        <button class="btn-info" onclick="openModal('Jujutsu Kaisen: The Culling Game','TV · 24 Episodes · Sub | Dub','jjk')">ℹ Detail</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide" id="slide-1">
+    <div class="hero-bg" style="background:linear-gradient(135deg,#000e1a 0%,#002840 40%,#000a14 100%);"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🔥 Trending</div>
+      <div class="hero-title">One Piece:<br/>Egghead Arc</div>
+      <div class="hero-meta">
+        <span class="rating">★ 9.5</span>
+        <span class="dot"></span>
+        <span>TV · 2024</span>
+        <span class="dot"></span>
+        <span>Adventure · Fantasy</span>
+      </div>
+      <div class="hero-desc">Luffy and the Straw Hats arrive on the futuristic island of Egghead, home of the genius scientist Dr. Vegapunk. An epic saga begins.</div>
+      <div class="hero-actions">
+        <button class="btn-watch" onclick="openModal('One Piece','TV · 1162+ Episodes · Sub | Dub','op')">▶ Watch Now · Ep 1162</button>
+        <button class="btn-info" onclick="openModal('One Piece','TV · 1162+ Episodes · Sub | Dub','op')">ℹ Detail</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide" id="slide-2">
+    <div class="hero-bg" style="background:linear-gradient(135deg,#1a0a00 0%,#3a1800 40%,#100800 100%);"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🌸 New Season</div>
+      <div class="hero-title">Witch Hat Atelier<br/>Season 2</div>
+      <div class="hero-meta">
+        <span class="rating">★ 8.8</span>
+        <span class="dot"></span>
+        <span>TV · 2024</span>
+        <span class="dot"></span>
+        <span>Fantasy · Magic</span>
+      </div>
+      <div class="hero-desc">Coco continues her journey as a forbidden witch in a world where magic is controlled by the Pointed Hats. A beautiful, emotional story unfolds.</div>
+      <div class="hero-actions">
+        <button class="btn-watch" onclick="openModal('Witch Hat Atelier','TV · 12 Episodes · Sub','wha')">▶ Watch Now · Ep 8</button>
+        <button class="btn-info" onclick="openModal('Witch Hat Atelier','TV · 12 Episodes · Sub','wha')">ℹ Detail</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+  </div>
+
+  <div class="hero-right">
+    <h4>Up Next</h4>
+    <div class="hero-ep-list">
+      <div class="hero-ep">
+        <div class="hero-ep-thumb thumb-g5">⚔️</div>
+        <div class="hero-ep-info">
+          <div class="hero-ep-name">Demon Slayer S4</div>
+          <div class="hero-ep-sub">Ep 4 — Sub</div>
+        </div>
+      </div>
+      <div class="hero-ep">
+        <div class="hero-ep-thumb thumb-g2">🤖</div>
+        <div class="hero-ep-info">
+          <div class="hero-ep-name">Pluto</div>
+          <div class="hero-ep-sub">Ep 7 — Sub | Dub</div>
+        </div>
+      </div>
+      <div class="hero-ep">
+        <div class="hero-ep-thumb thumb-g4">🌿</div>
+        <div class="hero-ep-info">
+          <div class="hero-ep-name">Frieren</div>
+          <div class="hero-ep-sub">Ep 28 — Sub</div>
+        </div>
+      </div>
+      <div class="hero-ep">
+        <div class="hero-ep-thumb thumb-g6">🔮</div>
+        <div class="hero-ep-info">
+          <div class="hero-ep-name">Mushishi</div>
+          <div class="hero-ep-sub">Ep 12 — Sub | Dub</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE ══ -->
+<div class="page">
+
+  <!-- ═══ MAIN CONTENT ═══ -->
+  <main>
+
+    <!-- Genre Strip -->
+    <div class="section">
+      <div class="genre-strip">
+        <div class="genre-pill active" onclick="setGenre(this)">🔥 All</div>
+        <div class="genre-pill" onclick="setGenre(this)">⚔️ Action</div>
+        <div class="genre-pill" onclick="setGenre(this)">💕 Romance</div>
+        <div class="genre-pill" onclick="setGenre(this)">😂 Comedy</div>
+        <div class="genre-pill" onclick="setGenre(this)">👻 Horror</div>
+        <div class="genre-pill" onclick="setGenre(this)">🔮 Fantasy</div>
+        <div class="genre-pill" onclick="setGenre(this)">🚀 Sci-Fi</div>
+        <div class="genre-pill" onclick="setGenre(this)">🕵️ Mystery</div>
+        <div class="genre-pill" onclick="setGenre(this)">🥊 Sports</div>
+        <div class="genre-pill" onclick="setGenre(this)">🏫 School</div>
+        <div class="genre-pill" onclick="setGenre(this)">🧟 Supernatural</div>
+        <div class="genre-pill" onclick="setGenre(this)">🎵 Music</div>
+        <div class="genre-pill" onclick="setGenre(this)">🔬 Mecha</div>
+        <div class="genre-pill" onclick="setGenre(this)">🗡️ Isekai</div>
+      </div>
+    </div>
+
+    <!-- Continue Watching -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Continue Watching</div>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+      <div class="h-scroll">
+        <div class="h-card" onclick="openModal('Jujutsu Kaisen','TV · Sub | Dub','jjk')">
+          <div class="card-thumb thumb-g5">
+            <div class="card-thumb-placeholder"><div class="emoji">⚡</div><div class="ptitle">Jujutsu Kaisen</div></div>
+            <div class="badge-ep">Ep 11</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+          <div class="card-info"><div class="card-title">Jujutsu Kaisen: Culling Game</div></div>
+        </div>
+        <div class="h-card" onclick="openModal('One Piece','TV · Sub | Dub','op')">
+          <div class="card-thumb thumb-g2">
+            <div class="card-thumb-placeholder"><div class="emoji">🏴‍☠️</div><div class="ptitle">One Piece</div></div>
+            <div class="badge-ep">Ep 1161</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+          <div class="card-info"><div class="card-title">One Piece</div></div>
+        </div>
+        <div class="h-card" onclick="openModal('Frieren','TV · Sub','fr')">
+          <div class="card-thumb thumb-g4">
+            <div class="card-thumb-placeholder"><div class="emoji">🌿</div><div class="ptitle">Frieren</div></div>
+            <div class="badge-ep">Ep 27</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+          <div class="card-info"><div class="card-title">Frieren: Beyond Journey's End</div></div>
+        </div>
+        <div class="h-card" onclick="openModal('Vinland Saga','TV · Sub | Dub','vs')">
+          <div class="card-thumb thumb-g7">
+            <div class="card-thumb-placeholder"><div class="emoji">🪓</div><div class="ptitle">Vinland Saga</div></div>
+            <div class="badge-ep">Ep 14</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+          <div class="card-info"><div class="card-title">Vinland Saga Season 2</div></div>
+        </div>
+        <div class="h-card" onclick="openModal('Chainsaw Man','TV · Sub | Dub','cm')">
+          <div class="card-thumb thumb-g8">
+            <div class="card-thumb-placeholder"><div class="emoji">🪚</div><div class="ptitle">Chainsaw Man</div></div>
+            <div class="badge-ep">Ep 6</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:55%"></div></div>
+          <div class="card-info"><div class="card-title">Chainsaw Man</div></div>
+        </div>
+        <div class="h-card" onclick="openModal('Spy x Family','TV · Sub | Dub','sxf')">
+          <div class="card-thumb thumb-g3">
+            <div class="card-thumb-placeholder"><div class="emoji">🔫</div><div class="ptitle">Spy x Family</div></div>
+            <div class="badge-ep">Ep 20</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+          <div class="card-info"><div class="card-title">Spy x Family Season 2</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Today -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Popular Today</div>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+      <div class="anime-grid">
+        <div class="anime-card" onclick="openModal('One Piece','TV · 1162+ Episodes · Sub | Dub','op')">
+          <div class="card-thumb thumb-g2">
+            <div class="card-thumb-placeholder"><div class="emoji">🏴‍☠️</div><div class="ptitle">One Piece</div></div>
+            <div class="card-overlay"></div>
+            <div class="card-play">▶</div>
+            <div class="badge">TV</div>
+            <div class="badge-ep">Ep 1162</div>
+          </div>
+          <div class="card-info">
+            <div class="card-title">One Piece</div>
+            <div class="card-meta-row"><span class="card-tag">Adventure</span><span class="card-rating">★ 9.5</span></div>
+          </div>
+        </div>
+        <div class="anime-card" onclick="openModal('Witch Hat Atelier','TV · 12 Episodes · Sub','wha')">
+          <div class="card-thumb thumb-g3">
+            <div class="card-thumb-placeholder"><div class="emoji">🧙‍♀️</div><div class="ptitle">Witch Hat Atelier</div></div>
+            <div class="card-overlay"></div>
+            <div class="card-play">▶</div>
+            <div class="badge">TV</div>
+            <div class="badge-ep">Ep 8</div>
+            <div class="badge-type badge-new">NEW</div>
+          </div>
+          <div class="card-info">
+            <div class="card-title">Witch Hat Atelier</div>
+            <div class="card-meta-row"><span class="card-tag">Fantasy</span><span class="card-rating">★ 8.8</span></div>
+          </div>
+        </div>
+        <div class="anime-card" onclick="openModal('Wistoria: Wand and Sword','TV · 12 Episodes · Sub','wws')">
+          <div class="card-thumb thumb-g6">
+            <div class="card-thumb-placeholder"><div class="emoji">🗡️</div><div class="ptitle">Wistoria</div></div>
+            <div class="card-overlay"></div>
+            <div class="card-play">▶</div>
+            <div class="badge">TV</div>
+            <div class="badge-ep">Ep 6</div>
+          </div>
+          <div class="card-info">
+            <div class="card-title">Wistoria: Wand and Sword S2</div>
+            <div class="card-meta-row"><span class="card-tag">Action</span><span class="card-rating">★ 8.1</span></div>
+          </div>
+        </div>
+        <div class="anime-card" onclick="openModal('Classroom of the Elite','TV · 13 Episodes · Sub | Dub','cote')">
+          <div class="card-thumb thumb-g7">
+            <div class="card-thumb-placeholder"><div class="emoji">🏫</div><div class="ptitle">COTE S4</div></div>
+            <div class="card-overlay"></div>
+            <div class="card-play">▶</div>
+            <div class="badge">TV</div>
+            <div class="badge-ep">Ep 10</div>
+          </div>
+          <div class="card-info">
+            <div class="card-title">Classroom of the Elite 4th Season</div>
+            <div class="card-meta-row"><span class="card-tag">School</span><span class="card-rating">★ 8.9</span></div>
+          </div>
+        </div>
+        <div class="anime-card" onclick="openModal('Jujutsu Kaisen','TV · 24 Episodes · Sub | Dub','jjk')">
+          <div class="card-thumb thumb-g5">
+            <div class="card-thumb-placeholder"><div class="emoji">⚡</div><div class="ptitle">JJK Culling Game</div></div>
+            <div class="card-overlay"></div>
+            <div class="card-play">▶</div>
+            <div class="badge">TV</div>
+            <div class="badge-ep">Ep 12</div>
+            <div class="badge-type">HOT</div>
+          </div>
+          <div class="card-info">
+            <div class="card-title">Jujutsu Kaisen: The Culling Game</div>
+            <div class="card-meta-row"><span class="card-tag">Action</span><span class="card-rating">★ 9.2</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Airing Schedule</div>
+      </div>
+      <div class="schedule-strip">
+        <div class="sched-day" onclick="setDay(this)"><div class="day-name">Mon</div><div class="day-count">8 eps</div></div>
+        <div class="sched-day" onclick="setDay(this)"><div class="day-name">Tue</div><div class="day-count">12 eps</div></div>
+        <div class="sched-day active" onclick="setDay(this)"><div class="day-name">Wed</div><div class="day-count">15 eps</div></div>
+        <div class="sched-day" onclick="setDay(this)"><div class="day-name">Thu</div><div class="day-count">9 eps</div></div>
+        <div class="sched-day" onclick="setDay(this)"><div class="day-name">Fri</div><div class="day-count">11 eps</div></div>
+        <div class="sched-day" onclick="setDay(this)"><div class="day-name">Sat</div><div class="day-count">18 eps</div></div>
+        <div class="sched-day" onclick="setDay(this)"><div class="day-name">Sun</div><div class="day-count">14 eps</div></div>
+      </div>
+    </div>
+
+    <!-- Latest Release -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Latest Release</div>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+      <div class="anime-grid cols6">
+        <div class="anime-card" onclick="openModal('My Hero Academia','TV · Sub | Dub','mha')">
+          <div class="card-thumb thumb-g1">
+            <div class="card-thumb-placeholder"><div class="emoji">💥</div><div class="ptitle">My Hero Academia</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">TV</div><div class="badge-ep">Ep 24</div><div class="badge-type badge-new">NEW</div>
+          </div>
+          <div class="card-info"><div class="card-title">My Hero Academia: More</div><div class="card-meta-row"><span class="card-rating">★ 8.7</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('All You Need Is Kill','OVA · Sub','ayk')">
+          <div class="card-thumb thumb-g2">
+            <div class="card-thumb-placeholder"><div class="emoji">🔁</div><div class="ptitle">All You Need Is Kill</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">OVA</div><div class="badge-ep">Ep 1</div><div class="badge-type badge-new">NEW</div>
+          </div>
+          <div class="card-info"><div class="card-title">All You Need Is Kill</div><div class="card-meta-row"><span class="card-rating">★ 7.9</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('Dandelion','TV · Sub','dd')">
+          <div class="card-thumb thumb-g4">
+            <div class="card-thumb-placeholder"><div class="emoji">🌻</div><div class="ptitle">Dandelion</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">TV</div><div class="badge-ep">Ep 7</div>
+          </div>
+          <div class="card-info"><div class="card-title">Dandelion</div><div class="card-meta-row"><span class="card-rating">★ 7.6</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('Candy Caries','TV · Sub','cc')">
+          <div class="card-thumb thumb-g3">
+            <div class="card-thumb-placeholder"><div class="emoji">🍬</div><div class="ptitle">Candy Caries</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">TV</div><div class="badge-ep">Ep 1</div><div class="badge-type badge-new">NEW</div>
+          </div>
+          <div class="card-info"><div class="card-title">Candy Caries</div><div class="card-meta-row"><span class="card-rating">★ 7.2</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('I Want to End This Love','TV · Sub','iwetlg')">
+          <div class="card-thumb thumb-g6">
+            <div class="card-thumb-placeholder"><div class="emoji">💔</div><div class="ptitle">Love Game</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">TV</div><div class="badge-ep">Ep 5</div>
+          </div>
+          <div class="card-info"><div class="card-title">I Want to End This Love Game</div><div class="card-meta-row"><span class="card-rating">★ 7.8</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('Mission Yozakura','TV · Sub','mys')">
+          <div class="card-thumb thumb-g8">
+            <div class="card-thumb-placeholder"><div class="emoji">🌸</div><div class="ptitle">Yozakura</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">TV</div><div class="badge-ep">Ep 6</div>
+          </div>
+          <div class="card-info"><div class="card-title">Mission: Yozakura Family</div><div class="card-meta-row"><span class="card-rating">★ 8.0</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Movies -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Top Anime Movies</div>
+        <a href="#" class="view-all">View All →</a>
+      </div>
+      <div class="anime-grid cols4">
+        <div class="anime-card" onclick="openModal('Demon Slayer: Mugen Train','Movie · Sub | Dub','dst')">
+          <div class="card-thumb thumb-g5">
+            <div class="card-thumb-placeholder"><div class="emoji">🔥</div><div class="ptitle">Demon Slayer Movie</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">Movie</div>
+          </div>
+          <div class="card-info"><div class="card-title">Demon Slayer: Mugen Train</div><div class="card-meta-row"><span class="card-tag">Action</span><span class="card-rating">★ 8.9</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('Your Name','Movie · Sub | Dub','yn')">
+          <div class="card-thumb thumb-g7">
+            <div class="card-thumb-placeholder"><div class="emoji">⭐</div><div class="ptitle">Your Name</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">Movie</div>
+          </div>
+          <div class="card-info"><div class="card-title">Your Name (Kimi no Na wa)</div><div class="card-meta-row"><span class="card-tag">Romance</span><span class="card-rating">★ 9.0</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('Spirited Away','Movie · Sub | Dub','sa')">
+          <div class="card-thumb thumb-g3">
+            <div class="card-thumb-placeholder"><div class="emoji">🐉</div><div class="ptitle">Spirited Away</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">Movie</div>
+          </div>
+          <div class="card-info"><div class="card-title">Spirited Away</div><div class="card-meta-row"><span class="card-tag">Fantasy</span><span class="card-rating">★ 9.3</span></div></div>
+        </div>
+        <div class="anime-card" onclick="openModal('Attack on Titan: Final','Movie · Sub | Dub','aot')">
+          <div class="card-thumb thumb-g1">
+            <div class="card-thumb-placeholder"><div class="emoji">⚔️</div><div class="ptitle">AOT Final</div></div>
+            <div class="card-overlay"></div><div class="card-play">▶</div>
+            <div class="badge">Movie</div>
+          </div>
+          <div class="card-info"><div class="card-title">Attack on Titan: The Final</div><div class="card-meta-row"><span class="card-tag">Action</span><span class="card-rating">★ 9.1</span></div></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+
+    <!-- Filter Box -->
+    <div class="filter-box">
+      <div class="filter-search">
+        <span>🔍</span>
+        <input type="text" placeholder="Search..." id="sideSearch"/>
+      </div>
+      <div class="filter-grid">
+        <div class="filter-cell" onclick="toggleFilter(this,'Genre')">Genre <span>▼</span></div>
+        <div class="filter-cell" onclick="toggleFilter(this,'Season')">Season <span>▼</span></div>
+        <div class="filter-cell" onclick="toggleFilter(this,'Studio')">Studio <span>▼</span></div>
+        <div class="filter-cell" onclick="toggleFilter(this,'Status')">Status <span>▼</span></div>
+        <div class="filter-cell" onclick="toggleFilter(this,'Type')">Type <span>▼</span></div>
+        <div class="filter-cell" onclick="toggleFilter(this,'Sub/Dub')">Sub / Dub <span>▼</span></div>
+      </div>
+      <div class="filter-btn-row">
+        <button class="filter-btn">🔍 Search</button>
+      </div>
+    </div>
+
+    <!-- Now Airing -->
+    <div class="sidebar-box">
+      <div class="sidebar-box-header">
+        <div class="dot"></div>
+        Now Airing Episodes
+      </div>
+      <div class="airing-list">
+        <div class="airing-item top3" onclick="openModal('My Hero Academia','TV · Sub | Dub','mha')">
+          <div class="airing-num">1</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">My Hero Academia: More</div>
+            <div class="airing-ep"><span class="ep-badge">Episode 1</span></div>
+          </div>
+        </div>
+        <div class="airing-item top3" onclick="openModal('All You Need Is Kill','OVA · Sub','ayk')">
+          <div class="airing-num">2</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">All You Need Is Kill</div>
+            <div class="airing-ep"><span class="ep-badge">Episode 1</span></div>
+          </div>
+        </div>
+        <div class="airing-item top3" onclick="openModal('Dandelion','TV · Sub','dd')">
+          <div class="airing-num">3</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">Dandelion</div>
+            <div class="airing-ep"><span class="ep-badge green">Episode 7</span></div>
+          </div>
+        </div>
+        <div class="airing-item" onclick="openModal('Candy Caries','TV · Sub','cc')">
+          <div class="airing-num">4</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">Candy Caries</div>
+            <div class="airing-ep"><span class="ep-badge">Episode 1</span></div>
+          </div>
+        </div>
+        <div class="airing-item" onclick="openModal('I Want to End This Love Game','TV · Sub','iwetlg')">
+          <div class="airing-num">5</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">I Want to End This Love Game</div>
+            <div class="airing-ep"><span class="ep-badge gold">Episode 5</span></div>
+          </div>
+        </div>
+        <div class="airing-item" onclick="openModal('The Classroom of a Black Cat','TV · Sub','cbc')">
+          <div class="airing-num">6</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">Classroom of a Black Cat</div>
+            <div class="airing-ep"><span class="ep-badge">Episode 6</span></div>
+          </div>
+        </div>
+        <div class="airing-item" onclick="openModal('Mission Yozakura Family','TV · Sub','mys')">
+          <div class="airing-num">7</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">Mission: Yozakura Family</div>
+            <div class="airing-ep"><span class="ep-badge green">Episode 6</span></div>
+          </div>
+        </div>
+        <div class="airing-item" onclick="openModal('Wistoria: Wand and Sword','TV · Sub','wws')">
+          <div class="airing-num">8</div>
+          <div class="airing-play">▶</div>
+          <div class="airing-info">
+            <div class="airing-name">Wistoria: Wand and Sword</div>
+            <div class="airing-ep"><span class="ep-badge">Episode 6</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Rated -->
+    <div class="sidebar-box">
+      <div class="sidebar-box-header">🏆 Top Rated Anime</div>
+      <div class="airing-list">
+        <div class="top-item" onclick="openModal('Fullmetal Alchemist: Brotherhood','TV · Sub | Dub','fmab')">
+          <div class="top-rank">1</div>
+          <div class="top-thumb thumb-g1"><span>⚗️</span></div>
+          <div class="top-info">
+            <div class="top-name">Fullmetal Alchemist: Brotherhood</div>
+            <div class="top-sub">TV · 64 eps · Action</div>
+          </div>
+          <div class="top-score">9.8</div>
+        </div>
+        <div class="top-item" onclick="openModal('Steins;Gate','TV · Sub | Dub','sg')">
+          <div class="top-rank">2</div>
+          <div class="top-thumb thumb-g2"><span>⏰</span></div>
+          <div class="top-info">
+            <div class="top-name">Steins;Gate</div>
+            <div class="top-sub">TV · 24 eps · Sci-Fi</div>
+          </div>
+          <div class="top-score">9.7</div>
+        </div>
+        <div class="top-item" onclick="openModal('Gintama','TV · Sub | Dub','gm')">
+          <div class="top-rank">3</div>
+          <div class="top-thumb thumb-g3"><span>🗾</span></div>
+          <div class="top-info">
+            <div class="top-name">Gintama: The Final</div>
+            <div class="top-sub">Movie · Comedy</div>
+          </div>
+          <div class="top-score">9.6</div>
+        </div>
+        <div class="top-item" onclick="openModal('Hunter x Hunter','TV · Sub | Dub','hxh')">
+          <div class="top-rank">4</div>
+          <div class="top-thumb thumb-g4"><span>🃏</span></div>
+          <div class="top-info">
+            <div class="top-name">Hunter x Hunter (2011)</div>
+            <div class="top-sub">TV · 148 eps · Action</div>
+          </div>
+          <div class="top-score">9.5</div>
+        </div>
+        <div class="top-item" onclick="openModal('Frieren: Beyond Journey\u2019s End','TV · Sub','fr')">
+          <div class="top-rank">5</div>
+          <div class="top-thumb thumb-g6"><span>🌿</span></div>
+          <div class="top-info">
+            <div class="top-name">Frieren: Beyond Journey's End</div>
+            <div class="top-sub">TV · 28 eps · Fantasy</div>
+          </div>
+          <div class="top-score">9.4</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon">🎌</div>
+        Luffy<span>Stream</span>
+      </div>
+      <p>LuffyStream is your home for the latest and greatest anime. Stream thousands of episodes in HD, sub and dub, completely free.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Browse</h5>
+      <a href="#">Home</a>
+      <a href="#">TV Series</a>
+      <a href="#">Movies</a>
+      <a href="#">Most Popular</a>
+      <a href="#">New Releases</a>
+    </div>
+    <div class="footer-col">
+      <h5>Genres</h5>
+      <a href="#">Action</a>
+      <a href="#">Romance</a>
+      <a href="#">Comedy</a>
+      <a href="#">Fantasy</a>
+      <a href="#">Sci-Fi</a>
+    </div>
+    <div class="footer-col">
+      <h5>Help</h5>
+      <a href="#">About Us</a>
+      <a href="#">Contact</a>
+      <a href="#">DMCA</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LuffyStream. All rights reserved. We do not store any files on our servers.</span>
+    <div class="footer-social">
+      <div class="social-icon" title="Discord">💬</div>
+      <div class="social-icon" title="Twitter">🐦</div>
+      <div class="social-icon" title="Reddit">🔴</div>
+      <div class="social-icon" title="Telegram">✈️</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Hero Slideshow ── */
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots   = document.querySelectorAll('.hero-dot');
+let autoTimer;
+
+function goSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+function nextSlide() {
+  goSlide((currentSlide + 1) % slides.length);
+}
+
+autoTimer = setInterval(nextSlide, 5000);
+document.getElementById('hero').addEventListener('mouseenter', () => clearInterval(autoTimer));
+document.getElementById('hero').addEventListener('mouseleave', () => { autoTimer = setInterval(nextSlide, 5000); });
+
+/* ── Modal ── */
+const epData = {
+  jjk:  24, op: 20, wha: 12, mha: 8, fr: 28, vs: 24,
+  cm: 12, sxf: 25, dst: 1, yn: 1, sa: 1, aot: 2,
+  fmab: 64, sg: 24, gm: 1, hxh: 148,
+  wws: 12, cote: 13, ayk: 1, dd: 12, cc: 6, iwetlg: 12, mys: 24, cbc: 12
+};
+
+function openModal(title, sub, key) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-sub').textContent = sub;
+  const epCount = Math.min(epData[key] || 12, 12);
+  let epsHTML = '';
+  for (let i = 1; i <= epCount; i++) {
+    epsHTML += `<button class="modal-ep-btn${i===1?' active':''}" onclick="setEp(this,${i})">Ep ${i}</button>`;
+  }
+  if ((epData[key]||12) > 12) epsHTML += `<button class="modal-ep-btn" style="opacity:.5">…</button>`;
+  document.getElementById('modal-eps').innerHTML = epsHTML;
+
+  const emojis = {jjk:'⚡',op:'🏴‍☠️',wha:'🧙‍♀️',mha:'💥',fr:'🌿',vs:'🪓',cm:'🪚',sxf:'🔫',dst:'🔥',yn:'⭐',sa:'🐉',aot:'⚔️',fmab:'⚗️',sg:'⏰',gm:'🗾',hxh:'🃏',wws:'🗡️',cote:'🏫'};
+  document.getElementById('modal-video').innerHTML = `<span style="font-size:80px;opacity:.3">${emojis[key]||'🎬'}</span>`;
+
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+function setEp(btn, num) {
+  document.querySelectorAll('.modal-ep-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── Genre Filter ── */
+function setGenre(el) {
+  document.querySelectorAll('.genre-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ── Day selector ── */
+function setDay(el) {
+  document.querySelectorAll('.sched-day').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ── Filter ── */
+function toggleFilter(el, name) {
+  el.style.color = el.style.color === 'var(--cyan)' ? '' : 'var(--cyan)';
+}
+
+/* ── Search ── */
+function handleSearch(e) { if (e.key === 'Enter') doSearch(); }
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (q) { alert(`Searching for: "${q}"\n\n(Connect to an anime API like Jikan/AniList to show real results!)`); }
+}
+
+/* ── Nav scroll effect ── */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.boxShadow = window.scrollY > 10 ? '0 2px 24px rgba(0,0,0,.5)' : 'none';
+});
+</script>
+</body>
+</html>
